@@ -1,0 +1,21 @@
+{
+  "name": "nyumba",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Property management marketplace — Java Spring Boot API + Next.js frontend.",
+  "scripts": {
+    "install:all": "npm --prefix frontend install && npm run build:backend",
+    "build:backend": "mvn -q -f backend-spring/pom.xml -DskipTests package",
+    "db:reset": "rm -rf backend-spring/data backend-spring/uploads",
+    "dev": "concurrently -n backend,frontend -c blue,green \"npm:dev:backend\" \"npm:dev:frontend\"",
+    "dev:backend": "mvn -q -f backend-spring/pom.xml -DskipTests spring-boot:run",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start": "concurrently -n backend,frontend -c blue,green \"npm:start:backend\" \"npm:start:frontend\"",
+    "start:backend": "cd backend-spring && java -jar target/nyumba-backend-1.0.0.jar",
+    "start:frontend": "npm --prefix frontend run start",
+    "build": "npm run build:backend && npm --prefix frontend run build"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
